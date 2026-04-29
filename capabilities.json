@@ -1,0 +1,176 @@
+{
+    "privileges": [],
+    "dataRoles": [
+        {
+            "displayName": "Indicatori ANVUR",
+            "name": "indicatori",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Dimensione di aggregazione",
+            "name": "dim_aggregation",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Valori intestazione ultimo anno",
+            "name": "val_last_year",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Attributi del Corso di Studio",
+            "name": "attributes",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Valori da raggruppare",
+            "name": "measure",
+            "kind": "Measure"
+        }
+    ],
+    "supportsHighlight": true,
+    "objects": {
+        "stile": {
+            "properties": {
+                "View trend": {
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "View trend by CdS": {
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "View synthetic table": {
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "Logo size": {
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "View logo": {
+                    "type": {
+                        "bool": true
+                    }
+                }
+            }
+        },
+        "colorSelector": {
+            "properties": {
+                "fill": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "lineOptions": {
+            "displayName": "Line Options",
+            "properties": {
+                "lineColor1": {
+                    "displayName": "Line Color",
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "lineValue1": {
+                    "displayName": "Line Value",
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "lineColor2": {
+                    "displayName": "Line Color",
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "lineValue2": {
+                    "displayName": "Line Value",
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "lineColor3": {
+                    "displayName": "Line Color",
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "lineValue3": {
+                    "displayName": "Line Value",
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "lineColor4": {
+                    "displayName": "Line Color",
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
+                "lineValue4": {
+                    "displayName": "Line Value",
+                    "type": {
+                        "numeric": true
+                    }
+                }
+            }
+        }
+    },
+    "dataViewMappings": [
+        {
+            "categorical": {
+                "categories": {
+                    "select": [
+                        {"for": {"in": "indicatori"}},
+                        {"for": {"in": "dim_aggregation"}},
+                        {"for": {"in": "val_last_year"}},
+                        {"for": {"in": "attributes"}}
+                    ],
+                    "dataReductionAlgorithm": {
+                        "window": {"count": 30000}
+                    }
+                },
+                "values": {
+                    "select": [
+                        {
+                            "bind": {
+                                "to": "measure"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "tooltips": {
+        "supportedTypes": {
+            "default": true,
+            "canvas": true
+        }
+    }
+}

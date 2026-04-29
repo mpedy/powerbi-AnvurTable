@@ -1,0 +1,235 @@
+@font-face {
+    font-family: 'Fira Sans';
+    src: url("./fonts/Fira_Sans-Roboto_Slab/Fira_Sans/FiraSans-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+.custom-font {
+    font-family: 'Fira Sans', sans-serif;
+}
+.cell.header{
+    border: 1px solid black;
+    background: #ddd;
+    vertical-align: middle;
+}
+.cell.header.years{
+    padding: 10px;
+}
+.cell{
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 16px;
+    border: 1px solid black;
+}
+/*.cell[rowspan]{
+    vertical-align: baseline;
+}*/
+.cell[colspan]{
+    text-align: right;
+    padding-right: 6px;
+}
+.cell.total{
+    font-weight: bold;
+    background-color: rgb(235,235,235);
+}
+.cell.value{
+    border: 1px solid gray;
+    padding-left: 6px;
+    text-align: center;
+}
+.cell.value.total{
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+.cell.even[deep="0"]{
+    background: #f9f9f9;
+}
+.cell[rowspan][deep="0"]{
+    text-align: center;
+    vertical-align: middle;
+    padding: 6px;
+}
+.cell[rowspan][deep="1"]{
+    vertical-align: middle;
+    padding: 6px
+}
+.cell[rowspan][deep="2"]{
+    vertical-align: middle;
+    padding: 6px;
+}
+.cell[rowspan][deep="3"]{
+    vertical-align: middle;
+    padding: 6px;
+}
+.cell[rowspan][deep="4"]{
+    vertical-align: middle;
+    padding: 6px;
+}
+.syntable{
+    margin-bottom: 20px;
+}
+.synt.cell{
+    padding: 6px;
+}
+.synt.unige, .synt.unige.value{
+    background-color: #002677;
+    color: white;
+    /*border: 1px solid white;*/
+}
+.synt.extunige, .synt.extunige.value{
+    background-color: #F4DA40;
+    color: black;
+}
+.synt.cell.cell.header.years{
+    background-color: #f2f2f2;
+}
+/* Personalizzazione della scrollbar */
+/*.table-container::-webkit-scrollbar {
+    width: 12px; /* Larghezza della scrollbar */
+/*}
+
+.table-container::-webkit-scrollbar-track {
+    background: #f1f1f1; /* Colore di sfondo della traccia */
+/*    border-radius: 10px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #888; /* Colore del pollice della scrollbar */
+/*    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: #555; /* Colore del pollice al passaggio del mouse */
+/*}*/
+/*Per Firefox */
+/*.table-container{
+    scrollbar-color: #C8102E #25282A;
+}*/
+td.Deb_in_crescita{
+    background: url("./trends/su_arancione.png") no-repeat center center;
+    background-size: contain;
+}
+td.Deb_in_decrescita{
+    background: url("./trends/giu_arancione.png") no-repeat center center;
+    background-size: contain;
+}
+td.Debolmente_in_crescita{
+    background: url("./trends/su_arancione.png") no-repeat center center;
+    background-size: contain;
+}
+td.Fortemente_in_crescita{
+    background: url("./trends/su_rossa.png") no-repeat center center;
+    background-size: contain;
+}
+td.Altalenante_in_decrescita{
+    background: url("./trends/giu_arancione.png") no-repeat center center;
+    background-size: contain;
+}
+td.Fortemente_in_decrescita{
+    background: url("./trends/giu_verde.png") no-repeat center center;
+    background-size: contain;
+}
+td.Debolmente_in_decrescita{
+    background: url("./trends/giu_arancione.png") no-repeat center center;
+    background-size: contain;
+}
+td.Altalenante_in_crescita{
+    background: url("./trends/su_arancione.png") no-repeat center center;
+    background-size: contain;
+}
+td.is_unige_true.Fortemente_in_crescita{
+    background: url("./trends/su_verde.png") no-repeat center center;
+    background-size: contain;
+}
+td.is_unige_true.Fortemente_in_decrescita{
+    background: url("./trends/giu_rossa.png") no-repeat center center;
+    background-size: contain;
+}
+.nothing{
+    border: 0px solid transparent;
+}
+.cell.header.colspan.indicatore{
+    text-align: center;
+    padding: 10px;
+}
+.cell.value.rowspan{
+    text-align: center;
+    vertical-align: middle;
+}
+.cell.value.string{
+    text-align: left;
+    padding-left: 6px;
+    padding-right: 6px;
+}
+.cell.value[performance="red"]{
+    background-color: #ffcccc;
+}
+.cell.value[performance="green"]{
+    background-color: #ccffcc;
+}
+.cell.value[performance="yellow"]{
+    background-color: #ffffcc;
+}
+.cell.value.altalenante_crescente{
+    background: url("./trends/su_arancione.png") no-repeat center center;
+    /*background: url("./trends/altalenante_crescente.png") no-repeat center center;*/
+    background-size: contain;
+}
+.cell.value.altalenante_decrescente{
+    background: url("./trends/giu_arancione.png") no-repeat center center;
+    /*background: url("./trends/altalenante_decrescente.png") no-repeat center center;*/
+    background-size: contain;
+}
+.cell.value.crescita_verde{
+    background: url("./trends/su_verde.png") no-repeat center center;
+    /*background: url("./trends/crescente_verde.png") no-repeat center center;*/
+    background-size: contain;
+}
+.cell.value.crescita_rossa{
+    background: url("./trends/su_rossa.png") no-repeat center center;
+    /*background: url("./trends/crescente_rossa.png") no-repeat center center;*/
+    background-size: contain;
+}
+.cell.value.decrescita_verde{
+    background: url("./trends/giu_verde.png") no-repeat center center;
+    /*background: url("./trends/decrescente_verde.png") no-repeat center center;*/
+    background-size: contain;
+}
+.cell.value.decrescita_rossa{
+    background: url("./trends/giu_rossa.png") no-repeat center center;
+    background-size: contain;
+}
+.cell.value.stabile{
+    background: url("./trends/stabile.png") no-repeat center center;
+    background-size: contain;
+}
+.cell.separator{
+    height: 40px;
+}
+.cell.separator.italia{
+    background-color: #002677;
+    color: white;
+    font-weight: bold;
+    font-style: italic;
+}
+.cell.italia{
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+.cell.header.subtitles{
+    background-color: #f2f2f2;
+    padding: 4px 10px;
+}
+.cell.value.string.col3{ /* Nome corso */
+    min-width: 400px;
+    padding: 10px;
+}
+.cell.value.string.col4{ /* Nome struttura */
+    min-width: 400px;
+    padding: 10px;
+}
+.cell.value.string.col5{ /* Comune */
+    min-width: 100px;
+    text-align: center;
+    padding: 10px;
+}
