@@ -17,6 +17,11 @@
             "kind": "Grouping"
         },
         {
+            "displayName": "Sezioni indicatore",
+            "name": "indicators_section",
+            "kind": "Grouping"
+        },
+        {
             "displayName": "Attributi del Corso di Studio",
             "name": "attributes",
             "kind": "Grouping"
@@ -54,6 +59,11 @@
                 "View logo": {
                     "type": {
                         "bool": true
+                    }
+                },
+                "setTableZoom": {
+                    "type": {
+                        "numeric": true
                     }
                 }
             }
@@ -149,6 +159,7 @@
                         {"for": {"in": "indicatori"}},
                         {"for": {"in": "dim_aggregation"}},
                         {"for": {"in": "val_last_year"}},
+                        {"for": {"in": "indicators_section"}},
                         {"for": {"in": "attributes"}}
                     ],
                     "dataReductionAlgorithm": {

@@ -155,6 +155,7 @@ td.is_unige_true.Fortemente_in_decrescita{
 .cell.value.rowspan{
     text-align: center;
     vertical-align: middle;
+    min-width: 100px;
 }
 .cell.value.string{
     text-align: left;
@@ -220,16 +221,24 @@ td.is_unige_true.Fortemente_in_decrescita{
     background-color: #f2f2f2;
     padding: 4px 10px;
 }
-.cell.value.string.col3{ /* Nome corso */
+
+/* Da aggiornare se aggiungo nuove colonne */
+.cell.value.string.col4{ /* Nome corso */
     min-width: 400px;
     padding: 10px;
 }
-.cell.value.string.col4{ /* Nome struttura */
+.cell.value.string.col5{ /* Nome struttura */
     min-width: 400px;
     padding: 10px;
 }
-.cell.value.string.col5{ /* Comune */
+.cell.value.string.col6{ /* Comune */
     min-width: 100px;
-    text-align: center;
     padding: 10px;
+    min-width: 400px;
+}
+.cell.value.string.col7{
+    text-align: center;
+}
+.cell.header.colspan.indicatore.sezione_indicatore{
+    height: 100px;
 }

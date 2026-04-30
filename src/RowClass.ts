@@ -1,9 +1,9 @@
 export class RowClass {
     id: string = "";
     string_attributes: string[];
-    string_values: string[];
+    string_values: any[];
     number_attributes: string[];
-    number_values: number[];
+    number_values: any[];
     aggregate_attrib: string | null;
     mean_ateneo: number;
     mean_italia: number;
@@ -12,6 +12,7 @@ export class RowClass {
     performance_rule: "superior" | "inferior" = "superior";
     performance_color: "green" | "red" | "yellow" | null = null;
     indicatore: string | null = null;
+    indicatore_nome_lungo: string | null = null;
     debugging_info: any[] = [];
     values: any = {};
     test_values: any = {};
@@ -31,7 +32,8 @@ export class RowClass {
         return this.id;
     }
     setIndicatore(indicatore: string) {
-        this.indicatore = indicatore;
+        this.indicatore = indicatore.split("-")[0];
+        this.indicatore_nome_lungo = indicatore;
         if (["iC27", "iC28"].indexOf(this.indicatore) !== -1) {
             this.performance_rule = "inferior";
         }
@@ -122,21 +124,21 @@ export class RowClass {
         }
         return this.string_values[this.string_attributes.indexOf(key)];
     }
-    setValue(key: string, value: string | number) {
-        if (typeof (value) == "string") {
-            if (this.string_attributes.indexOf(key) == -1) {
-                this.string_attributes.push(key);
-                this.string_values.push(value);
-            } else {
-                this.string_values[this.string_attributes.indexOf(key)] = value;
-            }
+    setStringValue(key: string, value: string | number) {
+
+        if (this.string_attributes.indexOf(key) == -1) {
+            this.string_attributes.push(key);
+            this.string_values.push(value);
         } else {
-            if (this.number_attributes.indexOf(key) == -1) {
-                this.number_attributes.push(key);
-                this.number_values.push(value);
-            } else {
-                this.number_values[this.number_attributes.indexOf(key)] = value;
-            }
+            this.string_values[this.string_attributes.indexOf(key)] = value;
+        }
+    }
+    setNumberValue(key: string, value: string | number) {
+        if (this.number_attributes.indexOf(key) == -1) {
+            this.number_attributes.push(key);
+            this.number_values.push(value);
+        } else {
+            this.number_values[this.number_attributes.indexOf(key)] = value;
         }
     }
     getClass(): string {
@@ -234,6 +236,7 @@ export class RowClassManager {
     setColumns(columns: string[]) {
         columns.shift(); // Il primo elemento è "Indicatore"
         columns.splice(1, 1); // Rimuovo "Intestazione ultimo anno"
+        columns.splice(1, 1); // Rimuovo "Sezione indicatori"
         this.columns = columns;
     }
     setIndicators(indicators: string[]) {
@@ -247,6 +250,15 @@ export class RowClassManager {
     }
     sortRowsByClass() {
         this.rows.sort((a, b) => {
+            let ateneoA = a.string_values[4];
+            let ateneoB = b.string_values[4];
+            // Ateneo Genova sempre in cima
+            if( ateneoA.toLowerCase().indexOf("genova") >= 0){
+                return -1;
+            }
+            if ( ateneoB.toLowerCase().indexOf("genova") >= 0){
+                return 1;
+            }
             let classA = a.string_values[1]; // Assuming "Classe" is at index 1
             let classB = b.string_values[1];
             if (classA < classB) {

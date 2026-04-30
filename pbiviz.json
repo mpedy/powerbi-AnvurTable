@@ -4,7 +4,7 @@
         "displayName": "AnvurTable",
         "guid": "AnvurTable541DC33D1A844DEDB11EBDB1C406477F",
         "visualClassName": "Visual",
-        "version": "1.0.0.6",
+        "version": "1.0.0.7",
         "description": "Tabella interruzioni come WebI",
         "supportUrl": "https://github.com/mpedy/powerbi-AnvurTable.git",
         "gitHubUrl": "https://github.com/mpedy/powerbi-AnvurTable.git"
@@ -15,7 +15,7 @@
         "email": "matteo.provendola@unige.it"
     },
     "assets": {
-        "icon": "assets/icon.png"
+        "icon": "assets/anvur.jpg"
     },
     "externalJS": null,
     "style": "style/visual.less",

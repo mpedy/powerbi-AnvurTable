@@ -38,6 +38,23 @@ import Model = formattingSettings.Model;
  */
 class ImpostazioniDiStile extends Card {
 
+    public setTableParentZoom = new formattingSettings.NumUpDown({
+        name: "setTableZoom",
+        displayName: "Imposta lo zoom sulla tabella",
+        value: 1,
+        visible: true,
+        options:{
+            minValue: {
+                type: powerbi.visuals.ValidatorType.Min,
+                value: -100
+            },
+            maxValue: {
+                type: powerbi.visuals.ValidatorType.Max,
+                value: 100
+            }
+        }
+    });
+
     public showLogo = new formattingSettings.ToggleSwitch({
         name: "View logo",
         displayName: "Visualizza il logo",
@@ -76,7 +93,7 @@ class ImpostazioniDiStile extends Card {
     public name: string = "stile";
     public displayName: string = "Impostazioni di stile";
     public visible: boolean = true;
-    public slices: Slice[] = [this.showSyntTotalTable, this.showTrend, this.showTrendByCdS, this.showLogo, this.logoSize];
+    public slices: Slice[] = [this.setTableParentZoom, this.showSyntTotalTable, this.showTrend, this.showTrendByCdS, this.showLogo, this.logoSize];
 }
 
 class ColorazioneAree extends Card {
