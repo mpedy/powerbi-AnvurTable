@@ -161,6 +161,8 @@ td.is_unige_true.Fortemente_in_decrescita{
     text-align: left;
     padding-left: 6px;
     padding-right: 6px;
+    height: 2lh;
+    /* 2 line-height */
 }
 .cell.value[performance="red"]{
     background-color: #ffcccc;
@@ -202,6 +204,10 @@ td.is_unige_true.Fortemente_in_decrescita{
 }
 .cell.value.stabile{
     background: url("./trends/stabile.png") no-repeat center center;
+    background-size: contain;
+}
+.cell.value.mancante{
+    background: url("./trends/mancante.png") no-repeat center center;
     background-size: contain;
 }
 .cell.separator{

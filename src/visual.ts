@@ -181,6 +181,7 @@ export class Visual implements IVisual {
             console.log("THIS VALUES", this.values)
             const rowClassManager = new RowClassManager();
             rowClassManager.setColumns(this.columns.map(c => c.source.displayName));
+            rowClassManager._columns = this.columns;
             rowClassManager.setIndicators(this.all_indicators);
             for (let i = 0; i < this.values[0].values.length; i++) {
                 let rowClass = new RowClass();

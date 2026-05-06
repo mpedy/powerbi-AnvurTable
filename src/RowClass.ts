@@ -226,6 +226,7 @@ export class RowClassManager {
     checked: boolean = false;
     columns: string[] = [];
     indicators: string[] = [];
+    _columns: any[] = [];
     constructor(rows: RowClass[] | null = null) {
         if (rows == null) {
             this.rows = [];
@@ -249,26 +250,99 @@ export class RowClassManager {
         this.rows = rows;
     }
     sortRowsByClass() {
+        /**
+         * Interessante funzione:
+         *
+const sortBy = (array, getter) => {
+  return [...array].sort((a, b) => {
+    const criteriaA = getter(a);
+    const criteriaB = getter(b);
+
+    for (let i = 0; i < criteriaA.length; i++) {
+      const valA = criteriaA[i];
+      const valB = criteriaB[i];
+
+      // Se sono stringhe, usiamo localeCompare
+      if (typeof valA === 'string' && typeof valB === 'string') {
+        const cmp = valA.localeCompare(valB);
+        if (cmp !== 0) return cmp;
+      }
+      // Altrimenti usiamo il confronto classico (per numeri o date)
+      else if (valA !== valB) {
+        return valA < valB ? -1 : 1;
+      }
+    }
+    return 0;
+  });
+};
+
+da usare con:
+
+const items = [
+  { nome: "Mario", cognome: "Rossi", citta: "Roma" },
+  { nome: "Anna", cognome: "Verdi", citta: "Milano" },
+  { nome: "Luca", cognome: "Bianchi", citta: "Roma" }
+];
+
+const ordinati = sortBy(items, item => [item.citta, item.cognome]);
+
+console.log(ordinati);
+/*
+Risultato:
+1. Anna Verdi (Milano)
+2. Luca Bianchi (Roma) -> B viene prima di R
+3. Mario Rossi (Roma)
+*/
         this.rows.sort((a, b) => {
-            let ateneoA = a.string_values[4];
-            let ateneoB = b.string_values[4];
+            let classA = a.string_values[1]; // Assuming "Classe" is at index 1
+            let classB = b.string_values[1];
+            let triennaleA = classA.toLowerCase().startsWith("l-")>=0 || classA.toLowerCase().startsWith("l/") >= 0;
+            let triennaleB = classB.toLowerCase().startsWith("l-")>=0 || classB.toLowerCase().startsWith("l/") >= 0;
+            //let ateneoA = a.string_values[4];
+            //let ateneoB = b.string_values[4];
+            if(classA !== classB){
+                if(triennaleA){
+                    return 1;
+                }
+                if(triennaleB){
+                    return -1;
+                }
+            }
             // Ateneo Genova sempre in cima
-            if( ateneoA.toLowerCase().indexOf("genova") >= 0){
+            /*if( ateneoA.toLowerCase().indexOf("genova") >= 0){
                 return -1;
             }
             if ( ateneoB.toLowerCase().indexOf("genova") >= 0){
                 return 1;
-            }
-            let classA = a.string_values[1]; // Assuming "Classe" is at index 1
-            let classB = b.string_values[1];
-            if (classA < classB) {
-                return -1;
-            } else if (classA > classB) {
-                return 1;
-            } else {
-                return 0;
-            }
+            }*/
+            return 0;
         });
+        let classes_sorted = Array.from(new Set(this._columns[1].values)).sort((a : any, b : any) => {
+                if(a.toLowerCase().startsWith("l-") || a.toLowerCase().startsWith("l/")){
+                    return -1;
+                }
+                if(b.toLowerCase().startsWith("l-") || b.toLowerCase().startsWith("l/")){
+                    return 1;
+                }
+                return 0;
+        })
+        let temp_rows = this.rows;
+        this.rows = [];
+        for(let c of classes_sorted){
+            let rows_of_class = temp_rows.filter(r => r.string_values[1] == c);
+            rows_of_class.sort((a, b) => {
+                let ateneoA = a.string_values[4];
+                let ateneoB = b.string_values[4];
+                if(ateneoA.toLowerCase().indexOf("genova") >= 0){
+                    return -1;
+                }
+                if (ateneoB.toLowerCase().indexOf("genova") >= 0){
+                    return 1;
+                }
+                return ateneoA.localeCompare(ateneoB);
+            });
+            this.rows.push(...rows_of_class);
+        }
     }
     generateAllRowsIDs() {
         for (let r of this.rows) {
