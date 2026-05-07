@@ -61,6 +61,11 @@
                         "bool": true
                     }
                 },
+                "orderByUniGe": {
+                    "type": {
+                        "bool": true
+                    }
+                },
                 "setTableZoom": {
                     "type": {
                         "numeric": true

@@ -227,12 +227,16 @@ export class RowClassManager {
     columns: string[] = [];
     indicators: string[] = [];
     _columns: any[] = [];
+    UniGeOrdering: boolean = false;
     constructor(rows: RowClass[] | null = null) {
         if (rows == null) {
             this.rows = [];
         } else {
             this.rows = rows;
         }
+    }
+    setOrderingByUnige(orderByUnige: boolean) {
+        this.UniGeOrdering = orderByUnige;
     }
     setColumns(columns: string[]) {
         columns.shift(); // Il primo elemento è "Indicatore"
@@ -317,31 +321,33 @@ Risultato:
             }*/
             return 0;
         });
-        let classes_sorted = Array.from(new Set(this._columns[1].values)).sort((a : any, b : any) => {
-                if(a.toLowerCase().startsWith("l-") || a.toLowerCase().startsWith("l/")){
-                    return -1;
-                }
-                if(b.toLowerCase().startsWith("l-") || b.toLowerCase().startsWith("l/")){
-                    return 1;
-                }
-                return 0;
-        })
-        let temp_rows = this.rows;
-        this.rows = [];
-        for(let c of classes_sorted){
-            let rows_of_class = temp_rows.filter(r => r.string_values[1] == c);
-            rows_of_class.sort((a, b) => {
-                let ateneoA = a.string_values[4];
-                let ateneoB = b.string_values[4];
-                if(ateneoA.toLowerCase().indexOf("genova") >= 0){
-                    return -1;
-                }
-                if (ateneoB.toLowerCase().indexOf("genova") >= 0){
-                    return 1;
-                }
-                return ateneoA.localeCompare(ateneoB);
-            });
-            this.rows.push(...rows_of_class);
+        if(this.UniGeOrdering){
+            let classes_sorted = Array.from(new Set(this._columns[1].values)).sort((a : any, b : any) => {
+                    if(a.toLowerCase().startsWith("l-") || a.toLowerCase().startsWith("l/")){
+                        return -1;
+                    }
+                    if(b.toLowerCase().startsWith("l-") || b.toLowerCase().startsWith("l/")){
+                        return 1;
+                    }
+                    return 0;
+            })
+            let temp_rows = this.rows;
+            this.rows = [];
+            for(let c of classes_sorted){
+                let rows_of_class = temp_rows.filter(r => r.string_values[1] == c);
+                rows_of_class.sort((a, b) => {
+                    let ateneoA = a.string_values[4];
+                    let ateneoB = b.string_values[4];
+                    if(ateneoA.toLowerCase().indexOf("genova") >= 0){
+                        return -1;
+                    }
+                    if (ateneoB.toLowerCase().indexOf("genova") >= 0){
+                        return 1;
+                    }
+                    return ateneoA.localeCompare(ateneoB);
+                });
+                this.rows.push(...rows_of_class);
+            }
         }
     }
     generateAllRowsIDs() {

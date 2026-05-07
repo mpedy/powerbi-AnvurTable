@@ -199,6 +199,7 @@ export class Visual implements IVisual {
                 rowClass.doComputations();
                 rowClassManager.appendRow(rowClass);
             }
+            rowClassManager.setOrderingByUnige(this.visualSettings.stile.orderByUniGe.value);
             this.ind_section_objs = rowClassManager.rows.map(r => [r.string_values[3], r.string_values[0]]).reduce((acc, [key, value]) => {
                 if(!acc[key]){
                     acc[key] = []

@@ -55,6 +55,13 @@ class ImpostazioniDiStile extends Card {
         }
     });
 
+    public orderByUniGe = new formattingSettings.ToggleSwitch({
+        name: "orderByUniGe",
+        displayName: "Ordina per UniGe",
+        value: false,
+        visible: true
+    });
+
     public showLogo = new formattingSettings.ToggleSwitch({
         name: "View logo",
         displayName: "Visualizza il logo",
@@ -93,7 +100,7 @@ class ImpostazioniDiStile extends Card {
     public name: string = "stile";
     public displayName: string = "Impostazioni di stile";
     public visible: boolean = true;
-    public slices: Slice[] = [this.setTableParentZoom, this.showSyntTotalTable, this.showTrend, this.showTrendByCdS, this.showLogo, this.logoSize];
+    public slices: Slice[] = [this.setTableParentZoom, this.showSyntTotalTable, this.showTrend, this.showTrendByCdS, this.showLogo, this.logoSize, this.orderByUniGe];
 }
 
 class ColorazioneAree extends Card {
